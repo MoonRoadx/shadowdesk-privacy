@@ -37,3 +37,9 @@ ShadowDesk is a local-first confidential execution terminal and anti-MEV AI agen
 
 1. **Start Nym SOCKS5 Client (WSL):** `cd ~/nym-bin && ./nym-socks5-client run --id shadowdesk-client --port 1080`
 2. **Launch Backend & Frontend (Windows):** Run `.\scripts\start_shadowdesk.ps1` and open `http://localhost:5173`.
+
+## Documentation
+
+- [System Architecture & API Reference](docs/ARCHITECTURE.md)
+- [Privacy & Threat Model](docs/PRIVACY_AND_THREAT_MODEL.md)
+- [Judge Evaluation & 2-Minute Demo Script](docs/SUBMISSION_AND_DEMO_GUIDE.md)
