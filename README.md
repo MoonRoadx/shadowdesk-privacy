@@ -1,5 +1,9 @@
 # ShadowDesk - Confidential AI Execution Terminal on BNB Chain
 
+- **Live Interactive Demo (Vercel):** [https://shadowdesk-bnb.vercel.app/](https://shadowdesk-bnb.vercel.app/)
+- **Source Repository (GitHub):** [https://github.com/MoonRoadx/shadowdesk-privacy](https://github.com/MoonRoadx/shadowdesk-privacy)
+
+
 **Dual-Track Hackathon Submission:** **NEAR Intents Track** & **Nym Privacy Track**
 
 ShadowDesk is a local-first confidential execution terminal and anti-MEV AI agent for BNB Smart Chain (BSC). It mitigates network-layer metadata leaks (IP correlation, ISP DNS leaks, RPC profiling) by routing outbound API and RPC traffic exclusively through a 5-hop **Nym Mixnet** (`socks5h://127.0.0.1:1080`) enforced by a fail-closed **Kill-Switch**, while executing cross-chain and BEP-20 swaps via **NEAR Intents (1Click API)** using randomized TWAP order slicing.
