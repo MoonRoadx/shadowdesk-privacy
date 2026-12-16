@@ -269,9 +269,9 @@ export default function App() {
       </header>
 
       <main className="max-w-[1600px] mx-auto px-4 mt-3 space-y-3">
-        {/* TOP FULL-WIDTH PANEL: 5-HOP SPHINX MIXNET ROUTING TOPOLOGY WITH SVG CONDUITS */}
+        {/* TOP FULL-WIDTH PANEL: 5-HOP SPHINX MIXNET ROUTING TOPOLOGY */}
         <section className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3 relative overflow-hidden">
-          <div className="flex justify-between items-center mb-2">
+          <div className="flex justify-between items-center mb-1.5">
             <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2">
               <span className="text-[#22d3ee]">⑂</span>
               5-HOP SPHINX MIXNET ROUTING TOPOLOGY <span className="text-[#38bdf8]">[REMOTE DNS ENFORCED]</span>
@@ -282,101 +282,146 @@ export default function App() {
             </span>
           </div>
 
-          {/* DIAGRAM CONTAINER WITH SVG MULTI-PATH CABLES */}
-          <div className="relative py-2 overflow-x-auto">
-            <div className="min-w-[1020px] relative">
-              {/* SVG Glowing Cables & Mixing Curves Behind Nodes */}
-              <svg className="w-full h-[88px] block" viewBox="0 0 1200 88" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="sphinxGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#22d3ee" />
-                    <stop offset="50%" stopColor="#e879f9" />
-                    <stop offset="100%" stopColor="#10b981" />
-                  </linearGradient>
-                  <linearGradient id="sphinxGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#e879f9" />
-                    <stop offset="50%" stopColor="#22d3ee" />
-                    <stop offset="100%" stopColor="#e879f9" />
-                  </linearGradient>
-                </defs>
+          {/* FULL PRECISION VECTOR DIAGRAM (ZERO OVERLAP) */}
+          <div className="w-full overflow-x-auto">
+            <svg className="w-full min-w-[1100px] h-[118px] block" viewBox="0 0 1400 118">
+              <defs>
+                <linearGradient id="cableCyanMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#22d3ee" />
+                  <stop offset="50%" stopColor="#e879f9" />
+                  <stop offset="100%" stopColor="#22d3ee" />
+                </linearGradient>
+                <linearGradient id="cableMagentaGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#e879f9" />
+                  <stop offset="50%" stopColor="#22d3ee" />
+                  <stop offset="100%" stopColor="#10b981" />
+                </linearGradient>
+                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
 
-                {/* Straight backbone conduits */}
-                <line x1="150" y1="44" x2="230" y2="44" stroke="#22d3ee" strokeWidth="2.5" strokeDasharray="6 4" />
-                <line x1="330" y1="44" x2="410" y2="44" stroke="url(#sphinxGrad1)" strokeWidth="2.5" />
-                <line x1="790" y1="44" x2="870" y2="44" stroke="url(#sphinxGrad1)" strokeWidth="2.5" />
-                <line x1="970" y1="44" x2="1050" y2="44" stroke="#10b981" strokeWidth="2.5" strokeDasharray="6 4" />
+              {/* Subtle PCB Circuit Traces Background */}
+              <g stroke="#16283a" strokeWidth="1.2" fill="none">
+                <path d="M 15 20 H 65 L 80 35 V 85 L 65 100 H 20" />
+                <circle cx="15" cy="20" r="2.5" fill="#1e3a52" />
+                <path d="M 1385 20 H 1335 L 1320 35 V 85 L 1335 100 H 1380" />
+                <circle cx="1385" cy="20" r="2.5" fill="#1e3a52" />
+              </g>
 
-                {/* Multi-hop curved Sphinx mixing strands between L1 -> L2 -> L3 */}
-                <path d="M 480 44 C 520 12, 560 12, 600 44 C 640 76, 680 76, 720 44" fill="none" stroke="#e879f9" strokeWidth="2" opacity="0.85" />
-                <path d="M 480 44 C 520 76, 560 76, 600 44 C 640 12, 680 12, 720 44" fill="none" stroke="#22d3ee" strokeWidth="2" opacity="0.85" />
-                <line x1="480" y1="44" x2="720" y2="44" stroke="url(#sphinxGrad2)" strokeWidth="2.5" />
+              {/* Equalizer Bars (Left & Right) */}
+              <g opacity="0.8">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <React.Fragment key={i}>
+                    <rect x={212 + i * 7} y="42" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#22d3ee' : '#e879f9'} />
+                    <rect x={212 + i * 7} y="69" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#64748b' : '#22d3ee'} />
+                    <rect x={1145 + i * 7} y="42" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#e879f9' : '#22d3ee'} />
+                    <rect x={1145 + i * 7} y="69" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#10b981' : '#64748b'} />
+                  </React.Fragment>
+                ))}
+              </g>
 
-                {/* Glowing data packets */}
-                <circle cx="190" cy="44" r="3.5" fill="#22d3ee" />
-                <circle cx="370" cy="44" r="3.5" fill="#10b981" />
-                <circle cx="540" cy="20" r="3.5" fill="#e879f9" />
-                <circle cx="660" cy="68" r="3.5" fill="#22d3ee" />
-                <circle cx="830" cy="44" r="3.5" fill="#e879f9" />
-                <circle cx="1010" cy="44" r="3.5" fill="#10b981" />
-              </svg>
+              {/* Straight Arrows between Host -> Entry and Exit -> NEAR */}
+              <line x1="205" y1="59" x2="262" y2="59" stroke="#22d3ee" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <polygon points="262,54 270,59 262,64" fill="#22d3ee" />
 
-              {/* 7 Nodes Overlaid Precisely on SVG */}
-              <div className="absolute inset-0 grid grid-cols-7 gap-4 items-center px-2">
-                {/* Node 1 */}
-                <div className="bg-[#0d1722]/95 border border-[#64748b]/70 rounded-lg py-2 px-2 text-center shadow-lg">
-                  <div className="text-[8px] text-[#94a3b8] font-bold">HOST CLIENT:</div>
-                  <div className="text-[11px] font-black text-white">{clearnetIp}</div>
-                </div>
+              <line x1="395" y1="59" x2="462" y2="59" stroke="url(#cableCyanMagenta)" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <polygon points="462,54 470,59 462,64" fill="#e879f9" />
 
-                {/* Node 2 */}
-                <div className="bg-[#091c24]/95 border-2 border-[#22d3ee] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(34,211,238,0.28)] relative">
-                  <span className="absolute -top-3 right-0 text-[8px] bg-[#042f2e] text-[#10b981] border border-[#10b981]/60 px-1.5 rounded font-bold">
-                    214ms
-                  </span>
-                  <div className="text-[8px] text-[#22d3ee] font-bold">ENTRY GATEWAY:</div>
-                  <div className="text-[11px] font-black text-white">HOP 1</div>
-                </div>
+              <line x1="925" y1="59" x2="992" y2="59" stroke="url(#cableMagentaGreen)" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <polygon points="992,54 1000,59 992,64" fill="#22d3ee" />
 
-                {/* Node 3 */}
-                <div className="bg-[#1a1026]/95 border-2 border-[#e879f9] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(232,121,249,0.28)]">
-                  <div className="text-[8px] text-[#e879f9] font-bold">MIXNODE L1:</div>
-                  <div className="text-[11px] font-black text-white">HOP 2</div>
-                </div>
+              <line x1="1135" y1="59" x2="1192" y2="59" stroke="#10b981" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <polygon points="1192,54 1200,59 1192,64" fill="#10b981" />
 
-                {/* Node 4 */}
-                <div className="bg-[#091c24]/95 border-2 border-[#22d3ee] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(34,211,238,0.28)]">
-                  <div className="text-[8px] text-[#22d3ee] font-bold">MIXNODE L2:</div>
-                  <div className="text-[11px] font-black text-white">HOP 3</div>
-                </div>
+              {/* Multi-strand Sphinx Mixing Curves (Hop 2 <-> Hop 3 <-> Hop 4) */}
+              <g fill="none" filter="url(#neonGlow)">
+                {/* Upper magenta arc */}
+                <path d="M 590 52 C 615 24, 625 24, 645 52" stroke="#e879f9" strokeWidth="2" />
+                <path d="M 765 52 C 785 24, 795 24, 815 52" stroke="#e879f9" strokeWidth="2" />
+                {/* Center straight beam */}
+                <line x1="590" y1="59" x2="645" y2="59" stroke="#22d3ee" strokeWidth="2.5" />
+                <line x1="765" y1="59" x2="815" y2="59" stroke="#22d3ee" strokeWidth="2.5" />
+                {/* Lower cyan arc */}
+                <path d="M 590 66 C 615 94, 625 94, 645 66" stroke="#22d3ee" strokeWidth="2" />
+                <path d="M 765 66 C 785 94, 795 94, 815 66" stroke="#22d3ee" strokeWidth="2" />
+              </g>
 
-                {/* Node 5 */}
-                <div className="bg-[#1a1026]/95 border-2 border-[#e879f9] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(232,121,249,0.28)] relative">
-                  <span className="absolute -top-3 right-0 text-[8px] bg-[#3b0712] text-[#fda4af] border border-[#f43f5e]/60 px-1.5 rounded font-bold">
-                    482ms
-                  </span>
-                  <div className="text-[8px] text-[#e879f9] font-bold">MIXNODE L3:</div>
-                  <div className="text-[11px] font-black text-white">HOP 4</div>
-                </div>
+              {/* Animated Glowing Sphinx Packets */}
+              <circle r="3.5" fill="#22d3ee" filter="url(#neonGlow)">
+                <animate attributeName="cx" values="205;265" dur="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
+              </circle>
+              <circle r="3.5" fill="#e879f9" filter="url(#neonGlow)">
+                <animate attributeName="cx" values="395;465" dur="1.6s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="59;59" dur="1.6s" repeatCount="indefinite" />
+              </circle>
+              <circle r="3.5" fill="#e879f9" filter="url(#neonGlow)">
+                <animate attributeName="cx" values="590;618;645" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="52;28;52" dur="1.2s" repeatCount="indefinite" />
+              </circle>
+              <circle r="3.5" fill="#22d3ee" filter="url(#neonGlow)">
+                <animate attributeName="cx" values="765;790;815" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="66;90;66" dur="1.2s" repeatCount="indefinite" />
+              </circle>
+              <circle r="3.5" fill="#10b981" filter="url(#neonGlow)">
+                <animate attributeName="cx" values="1135;1195" dur="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
+              </circle>
 
-                {/* Node 6 */}
-                <div className="bg-[#091c24]/95 border-2 border-[#22d3ee] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(34,211,238,0.28)]">
-                  <div className="text-[8px] text-[#22d3ee] font-bold">EXIT REQUESTER:</div>
-                  <div className="text-[11px] font-black text-white">{nymIp}</div>
-                </div>
+              {/* Latency Badges above cables */}
+              <rect x="408" y="14" width="44" height="17" rx="3" fill="#042f2e" stroke="#10b981" strokeWidth="1" />
+              <text x="430" y="26" textAnchor="middle" fill="#10b981" fontSize="9.5" fontWeight="bold">214ms</text>
 
-                {/* Node 7 */}
-                <div className="bg-[#06241c]/95 border-2 border-[#10b981] rounded-lg py-2 px-2 text-center shadow-[0_0_16px_rgba(16,185,129,0.28)]">
-                  <div className="text-[8px] text-[#10b981] font-bold">NEAR INTENTS SOLVER</div>
-                  <div className="text-[9px] font-black text-white">& BNB CHAIN RPC</div>
-                </div>
-              </div>
-            </div>
+              <rect x="938" y="14" width="44" height="17" rx="3" fill="#3b0712" stroke="#f43f5e" strokeWidth="1" />
+              <text x="960" y="26" textAnchor="middle" fill="#fda4af" fontSize="9.5" fontWeight="bold">482ms</text>
 
-            <div className="min-w-[1020px] flex justify-between items-center px-24 mt-1 text-[8px] text-[#64748b]">
-              <span>SPHINX PACKET MIXING ACTIVE</span>
-              <span className="text-[#94a3b8]">● 5-HOP ONION ENCRYPTION + RANDOMIZED COVER TRAFFIC ●</span>
-              <span>SPHINX PACKET MIXING ACTIVE</span>
-            </div>
+              {/* NODE 1: HOST CLIENT */}
+              <rect x="75" y="38" width="130" height="42" rx="6" fill="#0d1722" stroke="#64748b" strokeWidth="1.5" />
+              <text x="140" y="54" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="bold">HOST CLIENT:</text>
+              <text x="140" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">{clearnetIp}</text>
+
+              {/* NODE 2: ENTRY GATEWAY */}
+              <rect x="270" y="38" width="125" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="332" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">ENTRY GATEWAY:</text>
+              <text x="332" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 1</text>
+
+              {/* NODE 3: MIXNODE L1 */}
+              <rect x="470" y="38" width="120" height="42" rx="6" fill="#1a1026" stroke="#e879f9" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="530" y="54" textAnchor="middle" fill="#e879f9" fontSize="8.5" fontWeight="bold">MIXNODE L1:</text>
+              <text x="530" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 2</text>
+
+              {/* NODE 4: MIXNODE L2 */}
+              <rect x="645" y="38" width="120" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="705" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">MIXNODE L2:</text>
+              <text x="705" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 3</text>
+
+              {/* NODE 5: MIXNODE L3 */}
+              <rect x="815" y="38" width="110" height="42" rx="6" fill="#1a1026" stroke="#e879f9" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="870" y="54" textAnchor="middle" fill="#e879f9" fontSize="8.5" fontWeight="bold">MIXNODE L3:</text>
+              <text x="870" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 4</text>
+
+              {/* NODE 6: EXIT REQUESTER */}
+              <rect x="1000" y="38" width="135" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="1067" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">EXIT REQUESTER:</text>
+              <text x="1067" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">{nymIp}</text>
+
+              {/* NODE 7: NEAR INTENTS SOLVER */}
+              <rect x="1200" y="38" width="155" height="42" rx="6" fill="#06241c" stroke="#10b981" strokeWidth="2" filter="url(#neonGlow)" />
+              <text x="1277" y="54" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">NEAR INTENTS SOLVER</text>
+              <text x="1277" y="68" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">&amp; BNB CHAIN RPC</text>
+
+              {/* Bottom Labels */}
+              <text x="430" y="99" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">SPHINX PACKET</text>
+              <text x="430" y="109" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">MIXING ACTIVE</text>
+
+              <text x="960" y="99" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">SPHINX PACKET</text>
+              <text x="960" y="109" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">MIXING ACTIVE</text>
+            </svg>
           </div>
         </section>
 
