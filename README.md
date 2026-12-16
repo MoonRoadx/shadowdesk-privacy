@@ -1,4 +1,4 @@
-﻿# ShadowDesk - Confidential AI Execution Terminal on BNB Chain
+# ShadowDesk - Confidential AI Execution Terminal on BNB Chain
 
 **Dual-Track Hackathon Submission:** **NEAR Intents Track** & **Nym Privacy Track**
 
@@ -32,6 +32,15 @@ ShadowDesk is a local-first confidential execution terminal and anti-MEV AI agen
 
 - **Nym Privacy Track:** 5-hop Sphinx mixnet routing via `nym-socks5-client`, remote DNS resolution (`socks5h`), strict fail-closed Kill-Switch (`HTTP 503` on proxy drop), and real-time 3-flow non-leak audit (`/api/network/routing-report`).
 - **NEAR Intents Track:** Natural-language AI execution planner (`/api/agent/plan`) splitting swaps into randomized TWAP tranches with anti-correlation delays, live BEP-20 token discovery (`/api/intents/bsc-tokens`), and solver-signed 1Click quotes (`/api/intents/quote`) routed over Nym.
+
+
+## Module Breakdown
+
+![Header Telemetry Bar](docs/assets/header-telemetry.png)
+
+| 5-Hop Sphinx Routing & Latency | Anti-MEV TWAP & NEAR 1Click Quote | Non-Leak Audit & Live Telemetry |
+| :---: | :---: | :---: |
+| ![Nym Topology](docs/assets/nym-topology.png) | ![NEAR TWAP Quote](docs/assets/near-twap-quote.png) | ![Non-Leak Audit](docs/assets/non-leak-audit.png) |
 
 ## Quick Start
 
