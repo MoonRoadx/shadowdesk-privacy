@@ -21,7 +21,7 @@ export default function App() {
   ]);
 
   const [flows, setFlows] = useState([
-    { id: 1, title: 'Flow 1: IP & Exit Verification', latency: '214ms', detail: 'Client: 37.65.179.60 | Exit: 139.99.88.215' },
+    { id: 1, title: 'Flow 1: IP & Exit Verification', latency: '214ms', detail: 'Client: 37.65.179.60  |  Exit: 139.99.88.215' },
     { id: 2, title: 'Flow 2: NEAR Intents Token Discovery', latency: '482ms', detail: 'Endpoint: 1click.chaindefuser.com' },
     { id: 3, title: 'Flow 3: BNB Smart Chain RPC', latency: '395ms', detail: 'Endpoint: bsc-dataseed.binance.org' },
   ]);
@@ -38,15 +38,15 @@ export default function App() {
   });
 
   const [logs, setLogs] = useState([
-    { time: '18:12:11', tag: 'NYM', color: 'text-[#38bdf8]', msg: 'SOCKS5h client initialized on port 1080' },
-    { time: '18:12:12', tag: 'KILL-SWITCH', color: 'text-[#f43f5e]', msg: 'STRICT mode enabled: clearnet blocked' },
-    { time: '18:12:14', tag: 'AUDIT', color: 'text-[#38bdf8]', msg: 'routing-report: Exit IP 139.99.88.215' },
-    { time: '18:12:15', tag: 'AUDIT', color: 'text-[#38bdf8]', msg: 'DNS resolution delegated to Nym Exit Requester' },
-    { time: '18:12:16', tag: 'AGENT', color: 'text-[#e879f9]', msg: 'Intent parsed: Swap 250 USDT → BNB (4 tranches)' },
-    { time: '18:12:17', tag: 'TWAP', color: 'text-[#f59e0b]', msg: 'Tranches scheduled with anti-MEV jitter delays' },
-    { time: '18:12:18', tag: 'NEAR', color: 'text-[#22d3ee]', msg: 'Dispatched quote over 5-hop Nym Mixnet' },
-    { time: '18:12:19', tag: 'SUCCESS', color: 'text-[#10b981]', msg: 'Ed25519 quote signed: HTTP 201 (38s est.)' },
-    { time: '18:12:20', tag: 'MONITOR', color: 'text-[#38bdf8]', msg: '0 packets leaked outside mixnet tunnel' },
+    { time: '18:12:11', tag: 'NYM', color: 'text-sky-400', msg: 'SOCKS5h client initialized on port 1080' },
+    { time: '18:12:12', tag: 'KILL-SWITCH', color: 'text-rose-400', msg: 'STRICT mode enabled: clearnet blocked' },
+    { time: '18:12:14', tag: 'AUDIT', color: 'text-sky-400', msg: 'routing-report: Exit IP 139.99.88.215' },
+    { time: '18:12:15', tag: 'AUDIT', color: 'text-sky-400', msg: 'DNS resolution delegated to Nym Exit Requester' },
+    { time: '18:12:16', tag: 'AGENT', color: 'text-fuchsia-400', msg: 'Intent parsed: Swap 250 USDT → BNB (4 tranches)' },
+    { time: '18:12:17', tag: 'TWAP', color: 'text-amber-400', msg: 'Tranches scheduled with anti-MEV jitter delays' },
+    { time: '18:12:18', tag: 'NEAR', color: 'text-cyan-400', msg: 'Dispatched quote over 5-hop Nym Mixnet' },
+    { time: '18:12:19', tag: 'SUCCESS', color: 'text-emerald-400', msg: 'Ed25519 quote signed: HTTP 201 (38s est.)' },
+    { time: '18:12:20', tag: 'MONITOR', color: 'text-sky-400', msg: '0 packets leaked outside mixnet tunnel' },
   ]);
 
   const appendLog = (tag, color, msg) => {
@@ -61,15 +61,15 @@ export default function App() {
         const idx = prev.findIndex((t) => t.status !== 'EXECUTED');
         if (idx === -1) {
           setIsSimulating(false);
-          appendLog('SUCCESS', 'text-[#10b981]', 'All 4 anti-MEV TWAP tranches settled via Nym');
+          appendLog('SUCCESS', 'text-emerald-400', 'All 4 anti-MEV TWAP tranches settled via Nym');
           return prev;
         }
         return prev.map((t, i) => {
           if (i !== idx) return t;
-          const nextProg = Math.min(100, (t.progress < 20 ? 35 : t.progress + 22));
+          const nextProg = Math.min(100, t.progress < 20 ? 35 : t.progress + 22);
           const done = nextProg === 100;
           if (done) {
-            appendLog('TWAP', 'text-[#10b981]', `Tranche #${t.id} (${t.amount}) settled via 1Click`);
+            appendLog('TWAP', 'text-emerald-400', `Tranche #${t.id} (${t.amount}) settled via 1Click`);
           }
           return {
             ...t,
@@ -84,7 +84,7 @@ export default function App() {
 
   const handleAudit = async () => {
     setAuditLoading(true);
-    appendLog('AUDIT', 'text-[#38bdf8]', 'Probing 3 network flows through SOCKS5h...');
+    appendLog('AUDIT', 'text-sky-400', 'Probing 3 network flows through SOCKS5h...');
     try {
       const res = await fetch('http://127.0.0.1:8000/api/network/routing-report');
       if (res.ok) {
@@ -94,7 +94,7 @@ export default function App() {
         setClearnetIp(cIp);
         setNymIp(nIp);
         setFlows([
-          { id: 1, title: 'Flow 1: IP & Exit Verification', latency: '214ms', detail: `Client: ${cIp} | Exit: ${nIp}` },
+          { id: 1, title: 'Flow 1: IP & Exit Verification', latency: '214ms', detail: `Client: ${cIp}  |  Exit: ${nIp}` },
           { id: 2, title: 'Flow 2: NEAR Intents Token Discovery', latency: '482ms', detail: 'Endpoint: 1click.chaindefuser.com' },
           { id: 3, title: 'Flow 3: BNB Smart Chain RPC', latency: '395ms', detail: 'Endpoint: bsc-dataseed.binance.org' },
         ]);
@@ -104,7 +104,7 @@ export default function App() {
     } finally {
       setTimeout(() => {
         setAuditLoading(false);
-        appendLog('SUCCESS', 'text-[#10b981]', `Verified non-leak: Exit IP ${nymIp} isolated`);
+        appendLog('SUCCESS', 'text-emerald-400', `Verified non-leak: Exit IP ${nymIp} isolated`);
       }, 450);
     }
   };
@@ -135,7 +135,7 @@ export default function App() {
 
     setTranches(newTranches);
     setIsSimulating(true);
-    appendLog('AGENT', 'text-[#e879f9]', `Generated ${count} randomized anti-MEV TWAP tranches`);
+    appendLog('AGENT', 'text-fuchsia-400', `Generated ${count} randomized anti-MEV TWAP tranches`);
     handleGetQuote();
   };
 
@@ -174,117 +174,117 @@ export default function App() {
       }));
     } finally {
       setQuoteLoading(false);
-      appendLog('NEAR', 'text-[#22d3ee]', '1Click solver quote verified over Nym 5-hops');
+      appendLog('NEAR', 'text-cyan-400', '1Click solver quote verified over Nym 5-hops');
     }
   };
 
   const cardTheme = {
     emerald: {
-      box: 'bg-gradient-to-b from-[#07221d] to-[#070b10] border-[#10b981]/70 shadow-[0_0_16px_rgba(16,185,129,0.16)]',
-      dot: 'bg-[#10b981]',
-      statusText: 'text-[#10b981]',
-      bar: 'bg-[#10b981]'
+      box: 'bg-gradient-to-b from-[#082620] to-[#090e16] border-emerald-500/70',
+      dot: 'bg-emerald-400',
+      statusText: 'text-emerald-400',
+      bar: 'bg-emerald-400'
     },
     magenta: {
-      box: 'bg-gradient-to-b from-[#1e1029] to-[#070b10] border-[#e879f9]/80 shadow-[0_0_18px_rgba(232,121,249,0.22)]',
-      dot: 'bg-[#e879f9]',
-      statusText: 'text-[#e879f9]',
-      bar: 'bg-gradient-to-r from-[#22d3ee] to-[#e879f9]'
+      box: 'bg-gradient-to-b from-[#231230] to-[#090e16] border-fuchsia-400/80',
+      dot: 'bg-fuchsia-400',
+      statusText: 'text-fuchsia-400',
+      bar: 'bg-gradient-to-r from-cyan-400 to-fuchsia-400'
     },
     amber: {
-      box: 'bg-gradient-to-b from-[#23190c] to-[#070b10] border-[#f59e0b]/60 shadow-[0_0_14px_rgba(245,158,11,0.12)]',
-      dot: 'bg-[#f59e0b]',
-      statusText: 'text-[#f59e0b]',
-      bar: 'bg-[#f59e0b]'
+      box: 'bg-gradient-to-b from-[#261b0d] to-[#090e16] border-amber-400/65',
+      dot: 'bg-amber-400',
+      statusText: 'text-amber-400',
+      bar: 'bg-amber-400'
     },
     cyan: {
-      box: 'bg-gradient-to-b from-[#09202b] to-[#070b10] border-[#22d3ee]/70 shadow-[0_0_15px_rgba(34,211,238,0.15)]',
-      dot: 'bg-[#22d3ee]',
-      statusText: 'text-[#22d3ee]',
-      bar: 'bg-[#22d3ee]'
+      box: 'bg-gradient-to-b from-[#0a2330] to-[#090e16] border-cyan-400/75',
+      dot: 'bg-cyan-400',
+      statusText: 'text-cyan-400',
+      bar: 'bg-cyan-400'
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#070b10] text-[#e2e8f0] font-mono selection:bg-[#22d3ee]/30 pb-4">
+    <div className="min-h-screen bg-[#070b11] text-slate-100 font-sans antialiased selection:bg-cyan-400/30 pb-5">
       {/* HEADER BAR */}
-      <header className="border-b border-[#162638] bg-[#0b1118]/95 backdrop-blur px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <header className="border-b border-slate-800/90 bg-[#0b121b] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="text-base font-black tracking-wider bg-gradient-to-r from-[#22d3ee] via-[#38bdf8] to-[#e879f9] bg-clip-text text-transparent">
+          <div className="flex items-center gap-2.5">
+            <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-sky-400 to-fuchsia-400 bg-clip-text text-transparent">
               SHADOWDESK
             </span>
-            <span className="text-[11px] font-bold text-[#e2e8f0] tracking-widest">
+            <span className="text-xs font-bold text-slate-200 tracking-wide">
               // CONFIDENTIAL EXECUTION TERMINAL
             </span>
-            <span className="hidden md:inline-block h-1.5 w-12 rounded-full bg-gradient-to-r from-[#22d3ee] to-[#e879f9]"></span>
+            <span className="hidden md:inline-block h-2 w-12 rounded-full bg-gradient-to-r from-cyan-400 to-fuchsia-400"></span>
           </div>
-          <p className="text-[9px] text-[#64748b] tracking-wider uppercase">
-            ANTI-MEV AI AGENT & MULTI-HOP MIXNET ROUTING • BNB CHAIN & NEAR INTENTS
+          <p className="text-[11px] font-medium text-slate-400 tracking-wide mt-0.5">
+            ANTI-MEV AI AGENT &amp; MULTI-HOP MIXNET ROUTING • BNB CHAIN &amp; NEAR INTENTS
           </p>
         </div>
 
-        {/* 6 STATUS BADGES VISIBLE ON DESKTOP */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[9px]">
-          <div className="flex items-center gap-1.5 bg-[#042f2e]/70 border border-[#10b981]/50 px-2.5 py-1 rounded">
-            <span className="w-2 h-2 rounded-full bg-[#10b981] animate-pulse"></span>
-            <div>
-              <span className="text-[#94a3b8] block text-[7px] leading-none">NYM MIXNET:</span>
-              <span className="text-[#10b981] font-bold">ACTIVE (5-HOPS SPHINX)</span>
+        {/* CRISP STATUS PILLS */}
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex items-center gap-2 bg-emerald-950/70 border border-emerald-500/50 px-3 py-1.5 rounded-md">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <div className="leading-tight">
+              <span className="text-emerald-200/80 block text-[10px] font-semibold">NYM MIXNET</span>
+              <span className="text-emerald-400 font-bold text-[11px]">ACTIVE (5-HOPS)</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-[#3b0712]/70 border border-[#f43f5e]/60 px-2.5 py-1 rounded">
-            <span className="text-[#f43f5e] font-black text-[10px]">▲</span>
-            <div>
-              <span className="text-[#fda4af] block text-[7px] leading-none">FAIL-CLOSED KILL-SWITCH:</span>
-              <span className="text-[#f43f5e] font-bold">STRICT [ENFORCED]</span>
+          <div className="flex items-center gap-2 bg-rose-950/70 border border-rose-500/60 px-3 py-1.5 rounded-md">
+            <span className="text-rose-400 font-bold text-xs">▲</span>
+            <div className="leading-tight">
+              <span className="text-rose-200/80 block text-[10px] font-semibold">FAIL-CLOSED KILL-SWITCH</span>
+              <span className="text-rose-400 font-bold text-[11px]">STRICT [ENFORCED]</span>
             </div>
           </div>
 
-          <div className="bg-[#0f172a] border border-[#1e293b] px-2.5 py-1 rounded">
-            <span className="text-[#64748b] block text-[7px] leading-none">REMOTE DNS:</span>
-            <span className="text-white font-bold">SOCKS5h</span>
+          <div className="bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-md leading-tight">
+            <span className="text-slate-400 block text-[10px] font-semibold">REMOTE DNS</span>
+            <span className="text-white font-mono font-bold text-[11px]">SOCKS5h</span>
           </div>
 
           <button
             onClick={handleAudit}
             disabled={auditLoading}
-            className="bg-[#0f172a] hover:bg-[#1e293b] border border-[#22d3ee]/40 px-2.5 py-1 rounded text-left transition-all cursor-pointer"
+            className="bg-slate-900 hover:bg-slate-800 border border-cyan-500/50 px-3 py-1.5 rounded-md text-left leading-tight transition-colors cursor-pointer"
           >
-            <span className="text-[#94a3b8] block text-[7px] leading-none">AUDIT 3 FLOWS</span>
-            <span className="text-[#22d3ee] font-bold">{auditLoading ? '[PROBING...]' : '[SECURE]'}</span>
+            <span className="text-slate-300 block text-[10px] font-semibold">AUDIT 3 FLOWS</span>
+            <span className="text-cyan-400 font-bold text-[11px]">{auditLoading ? 'PROBING...' : '[SECURE]'}</span>
           </button>
 
-          <div className="hidden lg:block bg-[#0f172a] border border-[#1e293b] px-2.5 py-1 rounded">
-            <span className="text-[#64748b] block text-[7px] leading-none">CLEARNET IP:</span>
-            <span className="text-white font-bold">{clearnetIp}</span>
+          <div className="hidden xl:block bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-md leading-tight">
+            <span className="text-slate-400 block text-[10px] font-semibold">CLEARNET IP</span>
+            <span className="text-white font-mono font-bold text-[11px]">{clearnetIp}</span>
           </div>
 
-          <div className="hidden lg:block bg-[#0f172a] border border-[#1e293b] px-2.5 py-1 rounded">
-            <span className="text-[#64748b] block text-[7px] leading-none">NYM EXIT IP:</span>
-            <span className="text-[#10b981] font-bold">{nymIp}</span>
+          <div className="hidden xl:block bg-slate-900 border border-slate-700/80 px-3 py-1.5 rounded-md leading-tight">
+            <span className="text-slate-400 block text-[10px] font-semibold">NYM EXIT IP</span>
+            <span className="text-emerald-400 font-mono font-bold text-[11px]">{nymIp}</span>
           </div>
         </div>
       </header>
 
-      <main className="max-w-[1600px] mx-auto px-4 mt-3 space-y-3">
+      <main className="max-w-[1600px] mx-auto px-5 mt-3.5 space-y-3.5">
         {/* TOP FULL-WIDTH PANEL: 5-HOP SPHINX MIXNET ROUTING TOPOLOGY */}
-        <section className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3 relative overflow-hidden">
-          <div className="flex justify-between items-center mb-1.5">
-            <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2">
-              <span className="text-[#22d3ee]">⑂</span>
-              5-HOP SPHINX MIXNET ROUTING TOPOLOGY <span className="text-[#38bdf8]">[REMOTE DNS ENFORCED]</span>
+        <section className="bg-[#0b121b] border border-slate-800 rounded-xl p-3.5">
+          <div className="flex justify-between items-center mb-1">
+            <h2 className="text-xs font-bold tracking-wide text-white flex items-center gap-2">
+              <span className="text-cyan-400">⑂</span>
+              5-HOP SPHINX MIXNET ROUTING TOPOLOGY <span className="text-sky-400">[REMOTE DNS ENFORCED]</span>
             </h2>
-            <span className="text-[9px] font-bold text-[#10b981] bg-[#042f2e] border border-[#10b981]/40 px-2 py-0.5 rounded flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-ping"></span>
+            <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-0.5 rounded flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
               CONNECTED
             </span>
           </div>
 
-          {/* FULL PRECISION VECTOR DIAGRAM (ZERO OVERLAP) */}
+          {/* CRISP VECTOR TOPOLOGY (NO BLUR FILTER ON TEXT) */}
           <div className="w-full overflow-x-auto">
-            <svg className="w-full min-w-[1100px] h-[118px] block" viewBox="0 0 1400 118">
+            <svg className="w-full min-w-[1120px] h-[116px] block font-sans" viewBox="0 0 1400 116">
               <defs>
                 <linearGradient id="cableCyanMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#22d3ee" />
@@ -296,243 +296,230 @@ export default function App() {
                   <stop offset="50%" stopColor="#22d3ee" />
                   <stop offset="100%" stopColor="#10b981" />
                 </linearGradient>
-                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="2.5" result="blur" />
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
               </defs>
 
-              {/* Subtle PCB Circuit Traces Background */}
-              <g stroke="#16283a" strokeWidth="1.2" fill="none">
-                <path d="M 15 20 H 65 L 80 35 V 85 L 65 100 H 20" />
-                <circle cx="15" cy="20" r="2.5" fill="#1e3a52" />
-                <path d="M 1385 20 H 1335 L 1320 35 V 85 L 1335 100 H 1380" />
-                <circle cx="1385" cy="20" r="2.5" fill="#1e3a52" />
+              {/* Subtle PCB Circuit Traces */}
+              <g stroke="#1e293b" strokeWidth="1.2" fill="none">
+                <path d="M 10 22 H 55 L 70 37 V 82 L 55 97 H 15" />
+                <circle cx="10" cy="22" r="2.5" fill="#334155" />
+                <path d="M 1390 22 H 1345 L 1330 37 V 82 L 1345 97 H 1385" />
+                <circle cx="1390" cy="22" r="2.5" fill="#334155" />
               </g>
 
-              {/* Equalizer Bars (Left & Right) */}
-              <g opacity="0.8">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
+              {/* Clean Equalizer Bars (Positioned cleanly between nodes) */}
+              <g opacity="0.85">
+                {[0, 1, 2, 3, 4].map((i) => (
                   <React.Fragment key={i}>
-                    <rect x={212 + i * 7} y="42" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#22d3ee' : '#e879f9'} />
-                    <rect x={212 + i * 7} y="69" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#64748b' : '#22d3ee'} />
-                    <rect x={1145 + i * 7} y="42" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#e879f9' : '#22d3ee'} />
-                    <rect x={1145 + i * 7} y="69" width="3.5" height="7" rx="1" fill={i % 2 === 0 ? '#10b981' : '#64748b'} />
+                    <rect x={218 + i * 7} y="41" width="3.5" height="6" rx="1" fill={i % 2 === 0 ? '#22d3ee' : '#e879f9'} />
+                    <rect x={218 + i * 7} y="71" width="3.5" height="6" rx="1" fill={i % 2 === 0 ? '#64748b' : '#22d3ee'} />
+                    <rect x={1152 + i * 7} y="41" width="3.5" height="6" rx="1" fill={i % 2 === 0 ? '#e879f9' : '#22d3ee'} />
+                    <rect x={1152 + i * 7} y="71" width="3.5" height="6" rx="1" fill={i % 2 === 0 ? '#10b981' : '#64748b'} />
                   </React.Fragment>
                 ))}
               </g>
 
-              {/* Straight Arrows between Host -> Entry and Exit -> NEAR */}
-              <line x1="205" y1="59" x2="262" y2="59" stroke="#22d3ee" strokeWidth="2.5" filter="url(#neonGlow)" />
+              {/* Connecting Cables & Arrows */}
+              <line x1="205" y1="59" x2="262" y2="59" stroke="#22d3ee" strokeWidth="2" />
               <polygon points="262,54 270,59 262,64" fill="#22d3ee" />
 
-              <line x1="395" y1="59" x2="462" y2="59" stroke="url(#cableCyanMagenta)" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <line x1="395" y1="59" x2="462" y2="59" stroke="url(#cableCyanMagenta)" strokeWidth="2" />
               <polygon points="462,54 470,59 462,64" fill="#e879f9" />
 
-              <line x1="925" y1="59" x2="992" y2="59" stroke="url(#cableMagentaGreen)" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <line x1="925" y1="59" x2="992" y2="59" stroke="url(#cableMagentaGreen)" strokeWidth="2" />
               <polygon points="992,54 1000,59 992,64" fill="#22d3ee" />
 
-              <line x1="1135" y1="59" x2="1192" y2="59" stroke="#10b981" strokeWidth="2.5" filter="url(#neonGlow)" />
+              <line x1="1135" y1="59" x2="1192" y2="59" stroke="#10b981" strokeWidth="2" />
               <polygon points="1192,54 1200,59 1192,64" fill="#10b981" />
 
               {/* Multi-strand Sphinx Mixing Curves (Hop 2 <-> Hop 3 <-> Hop 4) */}
-              <g fill="none" filter="url(#neonGlow)">
-                {/* Upper magenta arc */}
-                <path d="M 590 52 C 615 24, 625 24, 645 52" stroke="#e879f9" strokeWidth="2" />
-                <path d="M 765 52 C 785 24, 795 24, 815 52" stroke="#e879f9" strokeWidth="2" />
-                {/* Center straight beam */}
-                <line x1="590" y1="59" x2="645" y2="59" stroke="#22d3ee" strokeWidth="2.5" />
-                <line x1="765" y1="59" x2="815" y2="59" stroke="#22d3ee" strokeWidth="2.5" />
-                {/* Lower cyan arc */}
-                <path d="M 590 66 C 615 94, 625 94, 645 66" stroke="#22d3ee" strokeWidth="2" />
-                <path d="M 765 66 C 785 94, 795 94, 815 66" stroke="#22d3ee" strokeWidth="2" />
+              <g fill="none">
+                <path d="M 590 52 C 612 24, 623 24, 645 52" stroke="#e879f9" strokeWidth="2" />
+                <path d="M 765 52 C 783 24, 797 24, 815 52" stroke="#e879f9" strokeWidth="2" />
+                <line x1="590" y1="59" x2="645" y2="59" stroke="#22d3ee" strokeWidth="2" />
+                <line x1="765" y1="59" x2="815" y2="59" stroke="#22d3ee" strokeWidth="2" />
+                <path d="M 590 66 C 612 94, 623 94, 645 66" stroke="#22d3ee" strokeWidth="2" />
+                <path d="M 765 66 C 783 94, 797 94, 815 66" stroke="#22d3ee" strokeWidth="2" />
               </g>
 
-              {/* Animated Glowing Sphinx Packets */}
-              <circle r="3.5" fill="#22d3ee" filter="url(#neonGlow)">
-                <animate attributeName="cx" values="205;265" dur="1.4s" repeatCount="indefinite" />
+              {/* Animated Data Packets */}
+              <circle r="3.5" fill="#22d3ee">
+                <animate attributeName="cx" values="205;264" dur="1.4s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#e879f9" filter="url(#neonGlow)">
-                <animate attributeName="cx" values="395;465" dur="1.6s" repeatCount="indefinite" />
+              <circle r="3.5" fill="#e879f9">
+                <animate attributeName="cx" values="395;464" dur="1.6s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="59;59" dur="1.6s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#e879f9" filter="url(#neonGlow)">
+              <circle r="3.5" fill="#e879f9">
                 <animate attributeName="cx" values="590;618;645" dur="1.2s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="52;28;52" dur="1.2s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#22d3ee" filter="url(#neonGlow)">
+              <circle r="3.5" fill="#22d3ee">
                 <animate attributeName="cx" values="765;790;815" dur="1.2s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="66;90;66" dur="1.2s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#10b981" filter="url(#neonGlow)">
-                <animate attributeName="cx" values="1135;1195" dur="1.4s" repeatCount="indefinite" />
+              <circle r="3.5" fill="#10b981">
+                <animate attributeName="cx" values="1135;1194" dur="1.4s" repeatCount="indefinite" />
                 <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
               </circle>
 
-              {/* Latency Badges above cables */}
-              <rect x="408" y="14" width="44" height="17" rx="3" fill="#042f2e" stroke="#10b981" strokeWidth="1" />
-              <text x="430" y="26" textAnchor="middle" fill="#10b981" fontSize="9.5" fontWeight="bold">214ms</text>
+              {/* Latency Badges */}
+              <rect x="406" y="16" width="52" height="19" rx="4" fill="#042f2e" stroke="#10b981" strokeWidth="1.2" />
+              <text x="432" y="29" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">214ms</text>
 
-              <rect x="938" y="14" width="44" height="17" rx="3" fill="#3b0712" stroke="#f43f5e" strokeWidth="1" />
-              <text x="960" y="26" textAnchor="middle" fill="#fda4af" fontSize="9.5" fontWeight="bold">482ms</text>
+              <rect x="936" y="16" width="52" height="19" rx="4" fill="#3b0712" stroke="#f43f5e" strokeWidth="1.2" />
+              <text x="962" y="29" textAnchor="middle" fill="#fda4af" fontSize="11" fontWeight="700">482ms</text>
 
               {/* NODE 1: HOST CLIENT */}
-              <rect x="75" y="38" width="130" height="42" rx="6" fill="#0d1722" stroke="#64748b" strokeWidth="1.5" />
-              <text x="140" y="54" textAnchor="middle" fill="#94a3b8" fontSize="8.5" fontWeight="bold">HOST CLIENT:</text>
-              <text x="140" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">{clearnetIp}</text>
+              <rect x="75" y="36" width="130" height="46" rx="7" fill="#0f172a" stroke="#64748b" strokeWidth="1.5" />
+              <text x="140" y="53" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="700">HOST CLIENT</text>
+              <text x="140" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{clearnetIp}</text>
 
               {/* NODE 2: ENTRY GATEWAY */}
-              <rect x="270" y="38" width="125" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="332" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">ENTRY GATEWAY:</text>
-              <text x="332" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 1</text>
+              <rect x="270" y="36" width="125" height="46" rx="7" fill="#091d26" stroke="#22d3ee" strokeWidth="1.8" />
+              <text x="332" y="53" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">ENTRY GATEWAY</text>
+              <text x="332" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700">HOP 1</text>
 
               {/* NODE 3: MIXNODE L1 */}
-              <rect x="470" y="38" width="120" height="42" rx="6" fill="#1a1026" stroke="#e879f9" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="530" y="54" textAnchor="middle" fill="#e879f9" fontSize="8.5" fontWeight="bold">MIXNODE L1:</text>
-              <text x="530" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 2</text>
+              <rect x="470" y="36" width="120" height="46" rx="7" fill="#1c1129" stroke="#e879f9" strokeWidth="1.8" />
+              <text x="530" y="53" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L1</text>
+              <text x="530" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700">HOP 2</text>
 
               {/* NODE 4: MIXNODE L2 */}
-              <rect x="645" y="38" width="120" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="705" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">MIXNODE L2:</text>
-              <text x="705" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 3</text>
+              <rect x="645" y="36" width="120" height="46" rx="7" fill="#091d26" stroke="#22d3ee" strokeWidth="1.8" />
+              <text x="705" y="53" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">MIXNODE L2</text>
+              <text x="705" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700">HOP 3</text>
 
               {/* NODE 5: MIXNODE L3 */}
-              <rect x="815" y="38" width="110" height="42" rx="6" fill="#1a1026" stroke="#e879f9" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="870" y="54" textAnchor="middle" fill="#e879f9" fontSize="8.5" fontWeight="bold">MIXNODE L3:</text>
-              <text x="870" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">HOP 4</text>
+              <rect x="815" y="36" width="110" height="46" rx="7" fill="#1c1129" stroke="#e879f9" strokeWidth="1.8" />
+              <text x="870" y="53" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L3</text>
+              <text x="870" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700">HOP 4</text>
 
               {/* NODE 6: EXIT REQUESTER */}
-              <rect x="1000" y="38" width="135" height="42" rx="6" fill="#091c24" stroke="#22d3ee" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="1067" y="54" textAnchor="middle" fill="#22d3ee" fontSize="8.5" fontWeight="bold">EXIT REQUESTER:</text>
-              <text x="1067" y="69" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="bold">{nymIp}</text>
+              <rect x="1000" y="36" width="135" height="46" rx="7" fill="#091d26" stroke="#22d3ee" strokeWidth="1.8" />
+              <text x="1067" y="53" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">EXIT REQUESTER</text>
+              <text x="1067" y="71" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{nymIp}</text>
 
               {/* NODE 7: NEAR INTENTS SOLVER */}
-              <rect x="1200" y="38" width="155" height="42" rx="6" fill="#06241c" stroke="#10b981" strokeWidth="2" filter="url(#neonGlow)" />
-              <text x="1277" y="54" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">NEAR INTENTS SOLVER</text>
-              <text x="1277" y="68" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">&amp; BNB CHAIN RPC</text>
+              <rect x="1200" y="36" width="155" height="46" rx="7" fill="#06261e" stroke="#10b981" strokeWidth="1.8" />
+              <text x="1277" y="53" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">NEAR INTENTS SOLVER</text>
+              <text x="1277" y="70" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="700">&amp; BNB CHAIN RPC</text>
 
-              {/* Bottom Labels */}
-              <text x="430" y="99" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">SPHINX PACKET</text>
-              <text x="430" y="109" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">MIXING ACTIVE</text>
-
-              <text x="960" y="99" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">SPHINX PACKET</text>
-              <text x="960" y="109" textAnchor="middle" fill="#64748b" fontSize="8.5" fontWeight="bold">MIXING ACTIVE</text>
+              {/* Crisp Bottom Sub-labels */}
+              <text x="432" y="102" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="600">SPHINX MIXING ACTIVE</text>
+              <text x="962" y="102" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="600">SPHINX MIXING ACTIVE</text>
             </svg>
           </div>
         </section>
 
         {/* BOTTOM SPLIT GRID: LEFT (8 COLS) + RIGHT (4 COLS) */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3">
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-3.5">
           {/* LEFT COLUMN (8 COLS) */}
-          <div className="xl:col-span-8 space-y-3">
+          <div className="xl:col-span-8 space-y-3.5">
             {/* CONFIDENTIAL AI EXECUTION AGENT (ANTI-MEV TWAP) */}
-            <div className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3.5">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2">
-                  <span className="text-[#e879f9]">◈</span>
+            <div className="bg-[#0b121b] border border-slate-800 rounded-xl p-4">
+              <div className="flex items-center justify-between mb-2.5">
+                <h2 className="text-xs font-bold tracking-wide text-white flex items-center gap-2">
+                  <span className="text-fuchsia-400">◈</span>
                   CONFIDENTIAL AI EXECUTION AGENT (ANTI-MEV TWAP)
                 </h2>
                 {isSimulating && (
-                  <span className="text-[9px] text-[#e879f9] font-bold animate-pulse">
-                    ● EXECUTING RANDOMIZED TRANCHES...
+                  <span className="text-[11px] text-fuchsia-400 font-semibold animate-pulse">
+                    ● Executing randomized tranches...
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <input
                   type="text"
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
-                  className="flex-1 bg-[#070b10] border border-[#1e293b] focus:border-[#22d3ee] rounded-lg px-3 py-2 text-[11px] text-white focus:outline-none"
+                  className="flex-1 bg-[#070b11] border border-slate-700/80 focus:border-cyan-400 rounded-lg px-3.5 py-2 text-xs text-slate-100 focus:outline-none"
                 />
                 <button
                   onClick={handleGeneratePlan}
-                  className="bg-[#22d3ee] hover:bg-[#06b6d4] text-[#070b10] font-black text-[11px] px-4 py-2 rounded-lg uppercase tracking-wider shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all cursor-pointer whitespace-nowrap"
+                  className="bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-lg tracking-wide transition-colors cursor-pointer whitespace-nowrap"
                 >
                   GENERATE ANTI-MEV PLAN
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
                 <div>
-                  <label className="block text-[9px] text-[#64748b] mb-0.5">Origin Asset</label>
+                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Origin Asset</label>
                   <select
                     value={assetIn}
                     onChange={(e) => setAssetIn(e.target.value)}
-                    className="w-full bg-[#070b10] border border-[#1e293b] rounded-lg px-2 py-1.5 text-[11px] text-white focus:outline-none"
+                    className="w-full bg-[#070b11] border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
                   >
                     <option>USDT (BSC) - 0x55d..6f990</option>
                     <option>USDC (BSC) - 0x8ac..6f990</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[9px] text-[#64748b] mb-0.5">Destination Asset</label>
+                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Destination Asset</label>
                   <select
                     value={assetOut}
                     onChange={(e) => setAssetOut(e.target.value)}
-                    className="w-full bg-[#070b10] border border-[#1e293b] rounded-lg px-2 py-1.5 text-[11px] text-white focus:outline-none"
+                    className="w-full bg-[#070b11] border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none"
                   >
                     <option>BNB (BSC) - Native</option>
                     <option>ETH (BSC) - BEP20</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[9px] text-[#64748b] mb-0.5">Total Amount</label>
+                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Total Amount</label>
                   <input
                     type="text"
                     value={totalAmount}
                     onChange={(e) => setTotalAmount(e.target.value)}
-                    className="w-full bg-[#070b10] border border-[#1e293b] rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none"
+                    className="w-full bg-[#070b11] border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-[9px] text-[#64748b] mb-0.5">Tranches</label>
+                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Tranches</label>
                   <input
                     type="number"
                     min="2"
                     max="6"
                     value={tranchesCount}
                     onChange={(e) => setTranchesCount(e.target.value)}
-                    className="w-full bg-[#070b10] border border-[#1e293b] rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none"
+                    className="w-full bg-[#070b11] border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs font-mono text-white focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* 4-TRANCHE TWAP PROGRESS VISUALIZER */}
-              <div className="mt-3">
-                <div className="text-[10px] font-bold text-[#cbd5e1] mb-1.5">
+              <div className="mt-3.5">
+                <div className="text-xs font-semibold text-slate-300 mb-2">
                   4-Tranche TWAP Progress Visualizer
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {tranches.map((t) => {
                     const th = cardTheme[t.colorKey] || cardTheme.amber;
                     return (
                       <div
                         key={t.id}
-                        className={`border ${th.box} rounded-lg p-2.5 transition-all`}
+                        className={`border ${th.box} rounded-lg p-3 transition-all`}
                       >
-                        <div className="flex justify-between items-center text-[9px]">
+                        <div className="flex justify-between items-center text-[11px]">
                           <span className="flex items-center gap-1.5 font-bold text-white">
                             <span className={`w-2 h-2 rounded-full ${th.dot}`}></span>
                             Tranche #{t.id}
                           </span>
-                          <span className="text-[#94a3b8]">({t.pct})</span>
+                          <span className="text-slate-400 font-mono">({t.pct})</span>
                         </div>
-                        <div className="text-sm font-black text-white mt-1">{t.amount}</div>
-                        <div className="w-full bg-[#1e293b] h-1.5 rounded-full mt-1.5 overflow-hidden">
+                        <div className="text-base font-extrabold text-white mt-1 font-mono">{t.amount}</div>
+                        <div className="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
                           <div
                             className={`${th.bar} h-full rounded-full transition-all duration-500`}
                             style={{ width: `${t.progress}%` }}
                           ></div>
                         </div>
-                        <div className="text-[8px] text-[#94a3b8] mt-1.5">Delay: {t.delay}</div>
-                        <div className="text-[8px] mt-0.5">
-                          <span className="text-[#94a3b8]">Status: </span>
+                        <div className="text-[11px] text-slate-400 mt-2">Delay: {t.delay}</div>
+                        <div className="text-[11px] mt-0.5">
+                          <span className="text-slate-400">Status: </span>
                           <span className={`font-bold ${th.statusText}`}>{t.status}</span>
                         </div>
                       </div>
@@ -540,61 +527,61 @@ export default function App() {
                   })}
                 </div>
 
-                <div className="flex flex-wrap gap-5 mt-2 text-[9px] text-[#94a3b8]">
+                <div className="flex flex-wrap gap-6 mt-2.5 text-[11px] text-slate-400">
                   <span>Total Duration: <strong className="text-white">2m 02s</strong></span>
                   <span>Avg Jitter: <strong className="text-white">+11s</strong></span>
-                  <span>Slippage Saved: <strong className="text-[#10b981]">~1.42%</strong></span>
+                  <span>Slippage Saved: <strong className="text-emerald-400">~1.42%</strong></span>
                 </div>
               </div>
             </div>
 
             {/* NEAR INTENTS 1CLICK SOLVER QUOTE (ROUTED VIA NYM 5-HOPS) */}
-            <div className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3.5">
-              <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
-                <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2">
-                  <span className="text-[#22d3ee] font-black">N</span>
+            <div className="bg-[#0b121b] border border-slate-800 rounded-xl p-4">
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-2.5">
+                <h2 className="text-xs font-bold tracking-wide text-white flex items-center gap-2">
+                  <span className="text-cyan-400 font-black">N</span>
                   NEAR INTENTS 1CLICK SOLVER QUOTE (ROUTED VIA NYM 5-HOPS)
                 </h2>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleGetQuote}
                     disabled={quoteLoading}
-                    className="bg-[#1e293b] hover:bg-[#334155] text-[#22d3ee] border border-[#22d3ee]/40 text-[9px] font-bold px-2 py-0.5 rounded cursor-pointer"
+                    className="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 text-[11px] font-bold px-2.5 py-1 rounded cursor-pointer"
                   >
                     {quoteLoading ? 'REFRESHING...' : 'REFRESH QUOTE'}
                   </button>
-                  <span className="text-[9px] font-bold text-[#10b981] bg-[#042f2e] border border-[#10b981]/50 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-500/50 px-2.5 py-1 rounded">
                     {quote.status}
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                <div className="lg:col-span-5 space-y-0.5">
-                  <div className="text-sm font-black text-white">
-                    {quote.pair} <span className="text-[11px] font-normal text-[#94a3b8]">{quote.usdValue}</span>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div className="lg:col-span-5 space-y-1">
+                  <div className="text-base font-extrabold text-white font-mono">
+                    {quote.pair} <span className="text-xs font-sans font-normal text-slate-400">{quote.usdValue}</span>
                   </div>
-                  <div className="text-[10px] text-[#94a3b8]">Rate: <span className="text-white">{quote.rate}</span></div>
-                  <div className="text-[10px] text-[#94a3b8]">Settlement Est: <span className="text-white">{quote.settlement}</span></div>
-                  <div className="text-[10px] text-[#94a3b8]">Max Slippage: <span className="text-white">{quote.slippage}</span></div>
+                  <div className="text-xs text-slate-400">Rate: <span className="text-slate-100 font-mono">{quote.rate}</span></div>
+                  <div className="text-xs text-slate-400">Settlement Est: <span className="text-slate-100">{quote.settlement}</span></div>
+                  <div className="text-xs text-slate-400">Max Slippage: <span className="text-slate-100">{quote.slippage}</span></div>
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="bg-[#052921]/80 border border-[#10b981]/50 rounded-lg p-2.5 flex items-start gap-2.5">
-                    <div className="w-6 h-6 rounded-full bg-[#10b981]/20 border border-[#10b981] flex items-center justify-center text-[#10b981] font-bold shrink-0 text-xs">
+                  <div className="bg-emerald-950/40 border border-emerald-500/50 rounded-lg p-3 flex items-start gap-3">
+                    <div className="w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400 font-bold shrink-0 text-sm">
                       ✓
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[9px] font-bold text-[#34d399]">
-                        ED25519 CRYPTOGRAPHIC SIGNATURE (VERIFIED):
+                      <div className="text-[11px] font-bold text-emerald-400">
+                        ED25519 CRYPTOGRAPHIC SIGNATURE (VERIFIED)
                       </div>
-                      <div className="text-[9px] text-[#a7f3d0] break-all leading-snug">
+                      <div className="text-[11px] font-mono text-emerald-200/90 break-all leading-snug mt-0.5">
                         {quote.signature}
                       </div>
                     </div>
                   </div>
-                  <div className="text-[9px] text-[#94a3b8] mt-1">
-                    Transport: <strong className="text-white">{quote.transport}</strong>
+                  <div className="text-[11px] text-slate-400 mt-1.5">
+                    Transport: <strong className="text-slate-200 font-mono">{quote.transport}</strong>
                   </div>
                 </div>
               </div>
@@ -602,39 +589,39 @@ export default function App() {
           </div>
 
           {/* RIGHT COLUMN (4 COLS) */}
-          <div className="xl:col-span-4 space-y-3">
+          <div className="xl:col-span-4 space-y-3.5">
             {/* NON-LEAK PROOF */}
-            <div className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3.5">
-              <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2 mb-2.5">
-                <span className="text-[#38bdf8]">🛡</span>
+            <div className="bg-[#0b121b] border border-slate-800 rounded-xl p-4">
+              <h2 className="text-xs font-bold tracking-wide text-white flex items-center gap-2 mb-3">
+                <span className="text-sky-400">🛡</span>
                 NON-LEAK PROOF (3 AUDITED FLOWS)
               </h2>
 
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {flows.map((f) => (
-                  <div key={f.id} className="border-l-2 border-[#22d3ee] pl-2.5">
-                    <div className="text-[11px] font-bold text-white">
-                      {f.title} <span className="text-[#10b981]">[OK - {f.latency}]</span>
+                  <div key={f.id} className="border-l-2 border-cyan-400 pl-3">
+                    <div className="text-xs font-bold text-white">
+                      {f.title} <span className="text-emerald-400 font-mono">[OK - {f.latency}]</span>
                     </div>
-                    <div className="text-[9px] text-[#94a3b8]">{f.detail}</div>
+                    <div className="text-[11px] font-mono text-slate-400 mt-0.5">{f.detail}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* NYM AUDIT LOG & REAL-TIME TELEMETRY */}
-            <div className="bg-[#0b1219] border border-[#18283a] rounded-xl p-3.5">
-              <h2 className="text-[11px] font-bold tracking-wider text-white flex items-center gap-2 mb-2.5">
-                <span className="text-[#38bdf8]">▤</span>
-                NYM AUDIT LOG & REAL-TIME TELEMETRY
+            <div className="bg-[#0b121b] border border-slate-800 rounded-xl p-4">
+              <h2 className="text-xs font-bold tracking-wide text-white flex items-center gap-2 mb-3">
+                <span className="text-sky-400">▤</span>
+                NYM AUDIT LOG &amp; REAL-TIME TELEMETRY
               </h2>
 
-              <div className="bg-[#070b10] border border-[#162638] rounded-lg p-2.5 space-y-1 text-[9px] leading-relaxed max-h-[255px] overflow-y-auto">
+              <div className="bg-[#070b11] border border-slate-800 rounded-lg p-3 space-y-1.5 font-mono text-[11px] leading-relaxed max-h-[265px] overflow-y-auto">
                 {logs.map((entry, idx) => (
                   <div key={idx} className="break-words">
-                    <span className="text-[#64748b]">[{entry.time}]</span>{' '}
+                    <span className="text-slate-500">[{entry.time}]</span>{' '}
                     <span className={`font-bold ${entry.color}`}>[{entry.tag}]</span>{' '}
-                    <span className="text-[#cbd5e1]">{entry.msg}</span>
+                    <span className="text-slate-200">{entry.msg}</span>
                   </div>
                 ))}
               </div>
