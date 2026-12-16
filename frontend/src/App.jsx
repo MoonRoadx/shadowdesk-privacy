@@ -16,7 +16,7 @@ export default function App() {
   ]);
 
   // Formulaire d'intention
-  const [prompt, setPrompt] = useState('Swap 250 USDT vers BNB sur BNB Chain en 4 tranches randomisées anti-MEV');
+  const [prompt, setPrompt] = useState('Swap 250 USDT to BNB on BNB Chain in 4 randomized anti-MEV tranches');
   const [assetIn, setAssetIn] = useState('USDT (BSC)');
   const [assetOut, setAssetOut] = useState('BNB (BSC)');
   const [totalAmount, setTotalAmount] = useState('250');
@@ -29,10 +29,10 @@ export default function App() {
     currency: 'USDT',
     target: 'BNB',
     tranches: [
-      { id: 1, size: '58.42 USDT', pct: '23.4%', delay: 'Immédiat', status: 'Prêt', jitter: '0s' },
-      { id: 2, size: '64.15 USDT', pct: '25.6%', delay: '+38s', status: 'Prêt', jitter: '+8s jitter' },
-      { id: 3, size: '52.90 USDT', pct: '21.2%', delay: '+1m 14s', status: 'Prêt', jitter: '+14s jitter' },
-      { id: 4, size: '74.53 USDT', pct: '29.8%', delay: '+2m 02s', status: 'Prêt', jitter: '+22s jitter' }
+      { id: 1, size: '58.42 USDT', pct: '23.4%', delay: 'Immediate', status: 'Ready', jitter: '0s' },
+      { id: 2, size: '64.15 USDT', pct: '25.6%', delay: '+38s', status: 'Ready', jitter: '+8s jitter' },
+      { id: 3, size: '52.90 USDT', pct: '21.2%', delay: '+1m 14s', status: 'Ready', jitter: '+14s jitter' },
+      { id: 4, size: '74.53 USDT', pct: '29.8%', delay: '+2m 02s', status: 'Ready', jitter: '+22s jitter' }
     ],
     antiMevDelayTotal: '2m 02s',
     averageJitter: '+11s'
@@ -42,11 +42,11 @@ export default function App() {
   const [quoteLoading, setQuoteLoading] = useState(false);
   const [quoteData, setQuoteData] = useState({
     status: 201,
-    transport: 'NYM_MIXNET_5_HOPS (5 sauts Sphinx)',
+    transport: 'NYM_MIXNET_5_HOPS (5-hop Sphinx routing)',
     amountIn: '250.0 USDT ($249.77)',
     amountOut: '0.595184 BNB ($248.42)',
     rate: '1 USDT = 0.002381 BNB',
-    timeEstimate: '38 secondes',
+    timeEstimate: '38 seconds',
     slippage: '1.0% (anti-frontrun)',
     signature: 'ed25519:oMSY8nq29h9uS5EGJhGDSpPnsUghpsbD1T1ythArqQnzYwtSvPtVVrfYA7b29Qcwc9VveUSVDB27TbYzqu59XwQ',
     correlationId: 'a8b61003-3006-4b87-b246-3877e02512ec',
@@ -95,8 +95,8 @@ export default function App() {
             id: idx + 1,
             size: `${t.amount.toFixed(2)} ${assetIn.split(' ')[0]}`,
             pct: `${((t.amount / totalAmount) * 100).toFixed(1)}%`,
-            delay: idx === 0 ? 'Immédiat' : `+${t.delay_seconds}s`,
-            status: 'Prêt',
+            delay: idx === 0 ? 'Immediate' : `+${t.delay_seconds}s`,
+            status: 'Ready',
             jitter: `+${Math.floor(Math.random() * 15) + 5}s jitter`
           })),
           antiMevDelayTotal: `${Math.ceil(data.tranches.reduce((acc, t) => acc + t.delay_seconds, 0))}s`,
@@ -125,7 +125,7 @@ export default function App() {
         const data = await res.json();
         setQuoteData({
           status: data.http_status || 201,
-          transport: data.privacy_transport || 'NYM_MIXNET_5_HOPS (5 sauts Sphinx)',
+          transport: data.privacy_transport || 'NYM_MIXNET_5_HOPS (5-hop Sphinx routing)',
           amountIn: `${totalAmount} USDT ($249.77)`,
           amountOut: `${parseFloat(data.response?.quote?.amountOutFormatted || '0.595184').toFixed(6)} BNB ($248.42)`,
           rate: `1 USDT = ${(parseFloat(data.response?.quote?.amountOutFormatted || '0.595184') / parseFloat(totalAmount)).toFixed(6)} BNB`,
@@ -157,7 +157,7 @@ export default function App() {
               SHADOWDESK <span className="text-[#38bdf8]/60">//</span> CONFIDENTIAL TERMINAL
             </h1>
             <p className="text-[10px] text-[#64748b] uppercase tracking-wider">
-              Agent IA Anti-MEV & Exécution Cross-Chain via Nym Mixnet (5 sauts) + NEAR Confidential Intents
+              Anti-MEV AI Agent & Cross-Chain Execution via Nym Mixnet (5-Hop) + NEAR Confidential Intents
             </p>
           </div>
         </div>
@@ -181,7 +181,7 @@ export default function App() {
             disabled={auditLoading}
             className="bg-[#00f2fe]/10 hover:bg-[#00f2fe]/20 border border-[#00f2fe]/40 hover:border-[#00f2fe] text-[#00f2fe] text-[11px] px-3 py-1 rounded font-bold transition-all flex items-center gap-1 cursor-pointer"
           >
-            {auditLoading ? 'Audit en cours...' : 'Auditer 3 Flux'}
+            {auditLoading ? 'Auditing...' : 'Audit 3 Flows'}
           </button>
         </div>
       </div>
@@ -200,7 +200,7 @@ export default function App() {
               <svg className="w-4 h-4 text-[#00f2fe]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
-              Tunnel Privé Nym Mixnet à 5 Sauts (Sphinx Packet Routing)
+              5-Hop Private Nym Mixnet Tunnel (Sphinx Packet Routing)
             </h2>
 
             {/* Diagramme de sauts */}
@@ -244,15 +244,15 @@ export default function App() {
             <div className="mt-4 pt-3 border-t border-[#132332] grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-[#94a3b8]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#f43f5e]"></span>
-                <span>IP Réelle exposée : <strong className="text-white font-bold">{clearnetIp}</strong></span>
+                <span>Exposed Host IP: <strong className="text-white font-bold">{clearnetIp}</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#10b981]"></span>
-                <span>IP de Sortie Nym : <strong className="text-[#34d399] font-bold">{nymIp}</strong></span>
+                <span>Nym Exit Node IP: <strong className="text-[#34d399] font-bold">{nymIp}</strong></span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#38bdf8]"></span>
-                <span>DNS Distant : <strong className="text-[#38bdf8] font-bold">Enforced (socks5h)</strong></span>
+                <span>Remote DNS: <strong className="text-[#38bdf8] font-bold">Enforced (socks5h)</strong></span>
               </div>
             </div>
           </div>
@@ -262,7 +262,7 @@ export default function App() {
             <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
               <h2 className="text-xs font-bold text-[#00f2fe] uppercase tracking-wider flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00f2fe] animate-pulse"></span>
-                AGENT IA D'EXÉCUTION CONFIDENTIELLE (ANTI-MEV TWAP)
+                CONFIDENTIAL AI EXECUTION AGENT (ANTI-MEV TWAP)
               </h2>
               <span className="text-[10px] text-[#64748b] bg-[#111e2b] px-2 py-0.5 rounded border border-[#1b3147]">
                 NEAR 1Click + BNB Smart Chain
@@ -271,7 +271,7 @@ export default function App() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Directive d'intention naturelle</label>
+                <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Natural Language Intent Directive</label>
                 <div className="relative">
                   <input
                     type="text"
@@ -283,14 +283,14 @@ export default function App() {
                     onClick={generatePlan}
                     className="absolute right-2 top-1.5 bg-[#00f2fe] hover:bg-[#38bdf8] text-[#070d13] font-black text-[10px] px-3 py-1.5 rounded uppercase tracking-wider transition-all cursor-pointer"
                   >
-                    Générer Plan Anti-MEV
+                    Generate Anti-MEV Plan
                   </button>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Actif Source (BSC)</label>
+                  <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Origin Asset (BSC)</label>
                   <select
                     value={assetIn}
                     onChange={(e) => setAssetIn(e.target.value)}
@@ -302,7 +302,7 @@ export default function App() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Actif Cible (BSC)</label>
+                  <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Destination Asset (BSC)</label>
                   <select
                     value={assetOut}
                     onChange={(e) => setAssetOut(e.target.value)}
@@ -315,7 +315,7 @@ export default function App() {
 
                 <div className="grid grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Montant</label>
+                    <label className="block text-[10px] text-[#64748b] uppercase tracking-wider mb-1.5">Amount</label>
                     <input
                       type="text"
                       value={totalAmount}
@@ -339,8 +339,8 @@ export default function App() {
               {twapPlan && (
                 <div className="mt-4 bg-[#070d13] border border-[#142636] rounded-xl p-4">
                   <div className="flex justify-between items-center mb-3 text-[10px] uppercase text-[#64748b]">
-                    <span>Découpage TWAP Anti-Corrélation & Anti-MEV</span>
-                    <span className="text-[#38bdf8]">Durée totale : {twapPlan.antiMevDelayTotal} (jitter moyen : {twapPlan.averageJitter})</span>
+                    <span>Anti-Correlation & Anti-MEV TWAP Slicing</span>
+                    <span className="text-[#38bdf8]">Total duration: {twapPlan.antiMevDelayTotal} (avg jitter: {twapPlan.averageJitter})</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -366,14 +366,14 @@ export default function App() {
             </div>
           </div>
 
-          {/* SECTION 3 : Devis NEAR Intents (via Nym) */}
+          {/* SECTION 3 : Get NEAR Intents Quote (via Nym) */}
           <div className="bg-[#0b131a] border border-[#142636] rounded-xl p-5 relative">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-xs font-bold text-[#10b981] uppercase tracking-wider flex items-center gap-2">
                 <svg className="w-4 h-4 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                Devis NEAR Intents 1Click (Signé & Routé via Nym)
+                NEAR Intents 1Click Quote (Signed & Routed via Nym)
               </h2>
 
               <button
@@ -381,7 +381,7 @@ export default function App() {
                 disabled={quoteLoading}
                 className="bg-[#10b981] hover:bg-[#059669] text-[#070d13] font-black text-xs px-4 py-2 rounded uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
               >
-                {quoteLoading ? 'Calcul du devis...' : 'Devis NEAR Intents (via Nym)'}
+                {quoteLoading ? 'Fetching quote...' : 'Get NEAR Intents Quote (via Nym)'}
               </button>
             </div>
 
@@ -389,30 +389,30 @@ export default function App() {
               <div className="bg-[#070d13] border border-[#142636] rounded-xl p-4 space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
                   <div className="bg-[#0b131a] border border-[#182e42] p-3 rounded-lg">
-                    <span className="text-[9px] text-[#64748b] block uppercase">Statut HTTP</span>
+                    <span className="text-[9px] text-[#64748b] block uppercase">HTTP Status</span>
                     <span className="text-sm font-bold text-[#10b981] block mt-1">HTTP {quoteData.status}</span>
                   </div>
                   <div className="bg-[#0b131a] border border-[#182e42] p-3 rounded-lg">
-                    <span className="text-[9px] text-[#64748b] block uppercase">Montant Reçu</span>
+                    <span className="text-[9px] text-[#64748b] block uppercase">Estimated Output</span>
                     <span className="text-sm font-bold text-white block mt-1">{quoteData.amountOut}</span>
                   </div>
                   <div className="bg-[#0b131a] border border-[#182e42] p-3 rounded-lg">
-                    <span className="text-[9px] text-[#64748b] block uppercase">Taux Net</span>
+                    <span className="text-[9px] text-[#64748b] block uppercase">Net Rate</span>
                     <span className="text-[10px] font-bold text-[#38bdf8] block mt-1.5">{quoteData.rate}</span>
                   </div>
                   <div className="bg-[#0b131a] border border-[#182e42] p-3 rounded-lg">
-                    <span className="text-[9px] text-[#64748b] block uppercase">Temps Estimé</span>
+                    <span className="text-[9px] text-[#64748b] block uppercase">Est. Settlement</span>
                     <span className="text-sm font-bold text-[#f59e0b] block mt-1">{quoteData.timeEstimate}</span>
                   </div>
                 </div>
 
                 <div className="border-t border-[#132332] pt-3 text-xs space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-[#64748b]">Transport Confidentiel :</span>
+                    <span className="text-[#64748b]">Privacy Transport:</span>
                     <span className="text-[#38bdf8] font-bold">{quoteData.transport}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#64748b]">Slippage Max :</span>
+                    <span className="text-[#64748b]">Max Slippage:</span>
                     <span className="text-white font-bold">{quoteData.slippage}</span>
                   </div>
                   <div className="flex flex-col gap-1 mt-2 bg-[#0b131a] p-3 rounded-lg border border-[#182e42]">
@@ -421,7 +421,7 @@ export default function App() {
                         <svg className="w-3.5 h-3.5 text-[#10b981]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
-                        SIGNATURE CRYPTOGRAPHIQUE ED25519 (VÉRIFIÉE)
+                        ED25519 CRYPTOGRAPHIC SIGNATURE (VERIFIED)
                       </span>
                       <span className="text-[#64748b] text-[9px]">ID: {quoteData.correlationId.slice(0, 8)}...</span>
                     </div>
@@ -442,7 +442,7 @@ export default function App() {
           {/* SECTION 4 : Audit de non-fuite */}
           <div className="bg-[#0b131a] border border-[#142636] rounded-xl p-5">
             <h2 className="text-xs font-bold text-[#38bdf8] uppercase tracking-wider mb-4 flex items-center justify-between">
-              <span>PREUVE DE NON-FUITE (3 FLUX AUDITÉS)</span>
+              <span>NON-LEAK PROOF (3 AUDITED FLOWS)</span>
               <span className="text-[9px] text-[#10b981] bg-[#14532d]/40 px-1.5 py-0.5 rounded">3/3 SECURE</span>
             </h2>
 
@@ -472,19 +472,19 @@ export default function App() {
               <svg className="w-4 h-4 text-[#f59e0b]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
               </svg>
-              JOURNAL D'AUDIT & TÉLÉMÉTRIE NYM
+              NYM AUDIT LOG & TELEMETRY
             </h2>
 
             <div className="bg-[#070d13] border border-[#142636] rounded-lg p-3 space-y-2 h-[220px] overflow-y-auto">
-              <div>[18:12:11] [NYM] Client SOCKS5h initialisé sur port 1080</div>
-              <div>[18:12:12] [KILL-SWITCH] Mode STRICT activé : clearnet bloqué</div>
-              <div>[18:12:14] [AUDIT] Sonde routing-report : IP Sortie 139.99.88.215</div>
-              <div>[18:12:15] [AUDIT] DNS délocalisé vers Nym Exit Requester</div>
-              <div>[18:12:16] [AGENT] Directive reçue : Swap 250 USDT → BNB (4 tranches)</div>
-              <div>[18:12:17] [TWAP] Tranches calculées avec délais anti-MEV + jitter</div>
-              <div>[18:12:17] [NEAR INTENTS] Requête quote transmise sur Nym 5 sauts</div>
-              <div className="text-[#10b981]">[18:12:17] [SUCCESS] Quote Ed25519 reçue : HTTP 201 (38s est.)</div>
-              <div className="text-[#38bdf8]">[18:12:18] [MONITOR] 0 paquet fuité hors mixnet</div>
+              <div>[18:12:11] [NYM] SOCKS5h client initialized on port 1080</div>
+              <div>[18:12:12] [KILL-SWITCH] STRICT mode enabled: clearnet traffic blocked</div>
+              <div>[18:12:14] [AUDIT] routing-report probe: Exit IP 139.99.88.215</div>
+              <div>[18:12:15] [AUDIT] DNS resolution delegated to Nym Exit Requester</div>
+              <div>[18:12:16] [AGENT] Intent parsed: Swap 250 USDT -> BNB (4 tranches)</div>
+              <div>[18:12:17] [TWAP] TWAP tranches scheduled with anti-MEV jitter delays</div>
+              <div>[18:12:17] [NEAR INTENTS] Quote payload dispatched over 5-hop Nym Mixnet</div>
+              <div className="text-[#10b981]">[18:12:17] [SUCCESS] Ed25519 signed quote received: HTTP 201 (38s est.)</div>
+              <div className="text-[#38bdf8]">[18:12:18] [MONITOR] 0 packets leaked outside mixnet tunnel</div>
             </div>
           </div>
 
