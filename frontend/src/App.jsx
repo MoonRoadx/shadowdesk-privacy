@@ -290,165 +290,182 @@ export default function App() {
 
           {/* HIGH-PRECISION VECTOR SCHEMATIC */}
           <div className="w-full overflow-x-auto">
-            <svg className="w-full min-w-[1160px] h-[126px] block font-sans" viewBox="0 0 1440 126">
+            <svg className="w-full min-w-[1200px] h-[136px] block font-sans" viewBox="0 0 1440 136">
               <defs>
-                <pattern id="techGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#111d2c" strokeWidth="1" />
+                <pattern id="techGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                  <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#101c2b" strokeWidth="1" />
                 </pattern>
-                <linearGradient id="railCyanMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="beamCyanMagenta" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#22d3ee" />
                   <stop offset="100%" stopColor="#e879f9" />
                 </linearGradient>
-                <linearGradient id="railMagentaCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                <linearGradient id="beamMagentaCyan" x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor="#e879f9" />
                   <stop offset="100%" stopColor="#22d3ee" />
                 </linearGradient>
+                <filter id="boxGlowCyan" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#22d3ee" floodOpacity="0.45" />
+                </filter>
+                <filter id="boxGlowMagenta" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#e879f9" floodOpacity="0.45" />
+                </filter>
+                <filter id="boxGlowGreen" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" floodColor="#10b981" floodOpacity="0.45" />
+                </filter>
               </defs>
 
               {/* Background Grid */}
-              <rect x="0" y="0" width="1440" height="126" fill="url(#techGrid)" />
+              <rect x="0" y="0" width="1440" height="136" fill="url(#techGrid)" />
 
               {/* Left & Right PCB Circuit Traces */}
-              <g stroke="#1e2f44" strokeWidth="1.4" fill="none">
-                <path d="M 8 24 H 42 L 56 38 V 86 L 42 100 H 12" />
-                <circle cx="8" cy="24" r="3" fill="#2b425e" />
-                <circle cx="12" cy="100" r="3" fill="#2b425e" />
-                <path d="M 18 48 H 36 L 44 56 V 72" />
-                <circle cx="18" cy="48" r="2.5" fill="#2b425e" />
+              <g stroke="#1b2c40" strokeWidth="1.3" fill="none">
+                <path d="M 8 26 H 38 L 52 40 V 92 L 38 106 H 10" />
+                <circle cx="8" cy="26" r="2.8" fill="#2a425e" />
+                <circle cx="10" cy="106" r="2.8" fill="#2a425e" />
+                <path d="M 14 54 H 32 L 40 62 V 76" />
+                <circle cx="14" cy="54" r="2.3" fill="#2a425e" />
 
-                <path d="M 1432 24 H 1398 L 1384 38 V 86 L 1398 100 H 1428" />
-                <circle cx="1432" cy="24" r="3" fill="#2b425e" />
-                <circle cx="1428" cy="100" r="3" fill="#2b425e" />
-                <path d="M 1422 48 H 1404 L 1396 56 V 72" />
-                <circle cx="1422" cy="48" r="2.5" fill="#2b425e" />
+                <path d="M 1432 26 H 1402 L 1388 40 V 92 L 1402 106 H 1430" />
+                <circle cx="1432" cy="26" r="2.8" fill="#2a425e" />
+                <circle cx="1430" cy="106" r="2.8" fill="#2a425e" />
+                <path d="M 1426 54 H 1408 L 1400 62 V 76" />
+                <circle cx="1426" cy="54" r="2.3" fill="#2a425e" />
               </g>
 
-              {/* Equalizer Bars ABOVE & BELOW the Host<->Gateway and Exit<->Solver Rails */}
+              {/* Equalizer Bars (Cleanly centered in gaps 192..268 and 1172..1248) */}
               <g>
                 {[0, 1, 2, 3, 4, 5].map((i) => (
                   <React.Fragment key={i}>
-                    {/* Left upper & lower vertical bars */}
-                    <rect x={208 + i * 8} y="41" width="4" height="8" rx="1" fill={i < 3 ? '#64748b' : '#22d3ee'} />
-                    <rect x={208 + i * 8} y="75" width="4" height="8" rx="1" fill={i < 2 ? '#64748b' : '#e879f9'} />
-                    {/* Right upper & lower vertical bars */}
-                    <rect x={1184 + i * 8} y="41" width="4" height="8" rx="1" fill={i < 3 ? '#e879f9' : '#22d3ee'} />
-                    <rect x={1184 + i * 8} y="75" width="4" height="8" rx="1" fill={i < 4 ? '#10b981' : '#64748b'} />
+                    <rect x={202 + i * 9} y="43" width="4" height="8" rx="1" fill={i < 3 ? '#475569' : '#22d3ee'} />
+                    <rect x={202 + i * 9} y="81" width="4" height="8" rx="1" fill={i < 2 ? '#475569' : '#e879f9'} />
+                    <rect x={1184 + i * 9} y="43" width="4" height="8" rx="1" fill={i < 3 ? '#e879f9' : '#22d3ee'} />
+                    <rect x={1184 + i * 9} y="81" width="4" height="8" rx="1" fill={i < 4 ? '#10b981' : '#475569'} />
                   </React.Fragment>
                 ))}
               </g>
 
-              {/* Connector 1: Host Client -> Entry Gateway (Double Track + Arrow) */}
-              <line x1="196" y1="59" x2="262" y2="59" stroke="#22d3ee" strokeWidth="2.2" />
-              <line x1="196" y1="65" x2="262" y2="65" stroke="#38bdf8" strokeWidth="1.5" opacity="0.7" />
-              <polygon points="262,55 272,62 262,69" fill="#22d3ee" />
+              {/* Rail 1: HOST CLIENT (192) -> ENTRY GATEWAY (268) */}
+              <line x1="192" y1="63" x2="258" y2="63" stroke="#22d3ee" strokeWidth="2.2" />
+              <line x1="192" y1="69" x2="258" y2="69" stroke="#38bdf8" strokeWidth="1.2" opacity="0.55" />
+              <polygon points="258,59 267,66 258,73" fill="#22d3ee" />
 
-              {/* Connector 2: Entry Gateway -> Mixnode L1 (Double Track + Arrow) */}
-              <line x1="398" y1="59" x2="472" y2="59" stroke="url(#railCyanMagenta)" strokeWidth="2.2" />
-              <line x1="398" y1="65" x2="472" y2="65" stroke="#22d3ee" strokeWidth="1.5" opacity="0.7" />
-              <polygon points="472,55 482,62 472,69" fill="#e879f9" />
+              {/* Rail 2: ENTRY GATEWAY (390) -> MIXNODE L1 (478) */}
+              <line x1="390" y1="63" x2="468" y2="63" stroke="url(#beamCyanMagenta)" strokeWidth="2.2" />
+              <line x1="390" y1="69" x2="468" y2="69" stroke="#22d3ee" strokeWidth="1.2" opacity="0.55" />
+              <polygon points="468,59 477,66 468,73" fill="#e879f9" />
 
-              {/* Multi-Strand Sphinx Mixing Curves: Mixnode L1 <-> Mixnode L2 <-> Mixnode L3 */}
+              {/* Smooth S-Curve Multi-Strand Sphinx Mixing (HOP 2 <-> HOP 3 <-> HOP 4) */}
               <g fill="none">
-                {/* Upper Outer Magenta Arc */}
-                <path d="M 602 52 C 624 18, 638 18, 660 52" stroke="#e879f9" strokeWidth="2" />
-                <path d="M 780 52 C 802 18, 816 18, 838 52" stroke="#e879f9" strokeWidth="2" />
-                {/* Upper Inner Pink Arc */}
-                <path d="M 602 56 C 624 34, 638 34, 660 56" stroke="#f472b6" strokeWidth="1.4" opacity="0.8" />
-                <path d="M 780 56 C 802 34, 816 34, 838 56" stroke="#f472b6" strokeWidth="1.4" opacity="0.8" />
+                {/* Segment A: MIXNODE L1 (594) -> MIXNODE L2 (664) */}
+                <path d="M 594 56 C 618 22, 636 22, 658 54" stroke="#e879f9" strokeWidth="2" />
+                <polygon points="656,50 663,56 654,57" fill="#e879f9" />
 
-                {/* Center Straight Cyan/Magenta Beam */}
-                <line x1="602" y1="62" x2="660" y2="62" stroke="#22d3ee" strokeWidth="2.2" />
-                <line x1="780" y1="62" x2="838" y2="62" stroke="#22d3ee" strokeWidth="2.2" />
+                <path d="M 594 60 C 618 38, 638 38, 658 59" stroke="#f472b6" strokeWidth="1.3" opacity="0.75" />
 
-                {/* Lower Inner Sky Arc */}
-                <path d="M 602 68 C 624 90, 638 90, 660 68" stroke="#38bdf8" strokeWidth="1.4" opacity="0.8" />
-                <path d="M 780 68 C 802 90, 816 90, 838 68" stroke="#38bdf8" strokeWidth="1.4" opacity="0.8" />
-                {/* Lower Outer Cyan Arc */}
-                <path d="M 602 72 C 624 106, 638 106, 660 72" stroke="#22d3ee" strokeWidth="2" />
-                <path d="M 780 72 C 802 106, 816 106, 838 72" stroke="#22d3ee" strokeWidth="2" />
+                <line x1="594" y1="66" x2="657" y2="66" stroke="#22d3ee" strokeWidth="2.2" />
+                <polygon points="656,62 663,66 656,70" fill="#22d3ee" />
+
+                <path d="M 594 72 C 618 94, 638 94, 658 73" stroke="#38bdf8" strokeWidth="1.3" opacity="0.75" />
+
+                <path d="M 594 76 C 618 110, 636 110, 658 78" stroke="#22d3ee" strokeWidth="2" />
+                <polygon points="654,75 663,76 656,82" fill="#22d3ee" />
+
+                {/* Segment B: MIXNODE L2 (780) -> MIXNODE L3 (850) */}
+                <path d="M 780 56 C 804 22, 822 22, 844 54" stroke="#e879f9" strokeWidth="2" />
+                <polygon points="842,50 849,56 840,57" fill="#e879f9" />
+
+                <path d="M 780 60 C 804 38, 824 38, 844 59" stroke="#f472b6" strokeWidth="1.3" opacity="0.75" />
+
+                <line x1="780" y1="66" x2="843" y2="66" stroke="#22d3ee" strokeWidth="2.2" />
+                <polygon points="842,62 849,66 842,70" fill="#22d3ee" />
+
+                <path d="M 780 72 C 804 94, 824 94, 844 73" stroke="#38bdf8" strokeWidth="1.3" opacity="0.75" />
+
+                <path d="M 780 76 C 804 110, 822 110, 844 78" stroke="#22d3ee" strokeWidth="2" />
+                <polygon points="840,75 849,76 842,82" fill="#22d3ee" />
               </g>
 
-              {/* Connector 3: Mixnode L3 -> Exit Requester (Double Track + Arrow) */}
-              <line x1="958" y1="59" x2="1032" y2="59" stroke="url(#railMagentaCyan)" strokeWidth="2.2" />
-              <line x1="958" y1="65" x2="1032" y2="65" stroke="#e879f9" strokeWidth="1.5" opacity="0.7" />
-              <polygon points="1032,55 1042,62 1032,69" fill="#22d3ee" />
+              {/* Rail 3: MIXNODE L3 (966) -> EXIT REQUESTER (1054) */}
+              <line x1="966" y1="63" x2="1044" y2="63" stroke="url(#beamMagentaCyan)" strokeWidth="2.2" />
+              <line x1="966" y1="69" x2="1044" y2="69" stroke="#e879f9" strokeWidth="1.2" opacity="0.55" />
+              <polygon points="1044,59 1053,66 1044,73" fill="#22d3ee" />
 
-              {/* Connector 4: Exit Requester -> NEAR Intents Solver (Double Track + Arrow) */}
-              <line x1="1172" y1="59" x2="1238" y2="59" stroke="#10b981" strokeWidth="2.2" />
-              <line x1="1172" y1="65" x2="1238" y2="65" stroke="#22d3ee" strokeWidth="1.5" opacity="0.7" />
-              <polygon points="1238,55 1248,62 1238,69" fill="#10b981" />
+              {/* Rail 4: EXIT REQUESTER (1176) -> NEAR INTENTS SOLVER (1248) */}
+              <line x1="1176" y1="63" x2="1238" y2="63" stroke="#10b981" strokeWidth="2.2" />
+              <line x1="1176" y1="69" x2="1238" y2="69" stroke="#22d3ee" strokeWidth="1.2" opacity="0.55" />
+              <polygon points="1238,59 1247,66 1238,73" fill="#10b981" />
 
-              {/* Animated Glowing Data Packets */}
-              <circle r="3.5" fill="#22d3ee">
-                <animate attributeName="cx" values="198;264" dur="1.4s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
+              {/* Animated Glowing Sphinx Packets */}
+              <circle r="3.2" fill="#22d3ee">
+                <animate attributeName="cx" values="194;256" dur="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="63;63" dur="1.4s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#e879f9">
-                <animate attributeName="cx" values="400;474" dur="1.5s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="59;59" dur="1.5s" repeatCount="indefinite" />
+              <circle r="3.2" fill="#e879f9">
+                <animate attributeName="cx" values="392;466" dur="1.5s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="63;63" dur="1.5s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#e879f9">
-                <animate attributeName="cx" values="602;631;660" dur="1.2s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="52;26;52" dur="1.2s" repeatCount="indefinite" />
+              <circle r="3.2" fill="#e879f9">
+                <animate attributeName="cx" values="594;627;656" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="56;30;54" dur="1.2s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#22d3ee">
-                <animate attributeName="cx" values="780;809;838" dur="1.2s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="72;98;72" dur="1.2s" repeatCount="indefinite" />
+              <circle r="3.2" fill="#22d3ee">
+                <animate attributeName="cx" values="780;813;842" dur="1.2s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="76;102;78" dur="1.2s" repeatCount="indefinite" />
               </circle>
-              <circle r="3.5" fill="#10b981">
-                <animate attributeName="cx" values="1174;1240" dur="1.4s" repeatCount="indefinite" />
-                <animate attributeName="cy" values="59;59" dur="1.4s" repeatCount="indefinite" />
+              <circle r="3.2" fill="#10b981">
+                <animate attributeName="cx" values="1178;1236" dur="1.4s" repeatCount="indefinite" />
+                <animate attributeName="cy" values="63;63" dur="1.4s" repeatCount="indefinite" />
               </circle>
 
-              {/* Latency Badges Positioned Cleanly Above Transitions */}
-              <rect x="412" y="16" width="54" height="20" rx="4" fill="#042f2e" stroke="#10b981" strokeWidth="1.2" />
-              <text x="439" y="30" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">214ms</text>
+              {/* Latency Badges Centered Above Wider Transitions */}
+              <rect x="407" y="18" width="54" height="20" rx="4" fill="#042f2e" stroke="#10b981" strokeWidth="1.2" />
+              <text x="434" y="32" textAnchor="middle" fill="#34d399" fontSize="11" fontWeight="700">214ms</text>
 
-              <rect x="972" y="16" width="54" height="20" rx="4" fill="#3b0712" stroke="#f43f5e" strokeWidth="1.2" />
-              <text x="999" y="30" textAnchor="middle" fill="#fda4af" fontSize="11" fontWeight="700">482ms</text>
+              <rect x="983" y="18" width="54" height="20" rx="4" fill="#3b0712" stroke="#f43f5e" strokeWidth="1.2" />
+              <text x="1010" y="32" textAnchor="middle" fill="#fda4af" fontSize="11" fontWeight="700">482ms</text>
 
-              {/* 7 CRISP NODE CARDS */}
+              {/* 7 LUMINOUS NODE CARDS */}
               {/* Node 1: HOST CLIENT */}
-              <rect x="64" y="38" width="132" height="48" rx="7" fill="#0e1724" stroke="#64748b" strokeWidth="1.5" />
-              <text x="130" y="56" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="700">HOST CLIENT:</text>
-              <text x="130" y="74" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{clearnetIp}</text>
+              <rect x="62" y="42" width="130" height="48" rx="7" fill="#0e1724" stroke="#64748b" strokeWidth="1.5" />
+              <text x="127" y="60" textAnchor="middle" fill="#94a3b8" fontSize="10" fontWeight="700">HOST CLIENT:</text>
+              <text x="127" y="78" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{clearnetIp}</text>
 
               {/* Node 2: ENTRY GATEWAY */}
-              <rect x="272" y="38" width="126" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="2" />
-              <text x="335" y="56" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">ENTRY GATEWAY:</text>
-              <text x="335" y="74" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 1</text>
+              <rect x="268" y="42" width="122" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="1.8" filter="url(#boxGlowCyan)" />
+              <text x="329" y="60" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">ENTRY GATEWAY:</text>
+              <text x="329" y="78" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 1</text>
 
               {/* Node 3: MIXNODE L1 */}
-              <rect x="482" y="38" width="120" height="48" rx="7" fill="#1d112b" stroke="#e879f9" strokeWidth="2" />
-              <text x="542" y="56" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L1:</text>
-              <text x="542" y="74" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 2</text>
+              <rect x="478" y="42" width="116" height="48" rx="7" fill="#1d112b" stroke="#e879f9" strokeWidth="1.8" filter="url(#boxGlowMagenta)" />
+              <text x="536" y="60" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L1:</text>
+              <text x="536" y="78" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 2</text>
 
               {/* Node 4: MIXNODE L2 */}
-              <rect x="660" y="38" width="120" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="2" />
-              <text x="720" y="56" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">MIXNODE L2:</text>
-              <text x="720" y="74" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 3</text>
+              <rect x="664" y="42" width="116" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="1.8" filter="url(#boxGlowCyan)" />
+              <text x="722" y="60" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">MIXNODE L2:</text>
+              <text x="722" y="78" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 3</text>
 
               {/* Node 5: MIXNODE L3 */}
-              <rect x="838" y="38" width="120" height="48" rx="7" fill="#1d112b" stroke="#e879f9" strokeWidth="2" />
-              <text x="898" y="56" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L3:</text>
-              <text x="898" y="74" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 4</text>
+              <rect x="850" y="42" width="116" height="48" rx="7" fill="#1d112b" stroke="#e879f9" strokeWidth="1.8" filter="url(#boxGlowMagenta)" />
+              <text x="908" y="60" textAnchor="middle" fill="#e879f9" fontSize="10" fontWeight="700">MIXNODE L3:</text>
+              <text x="908" y="78" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800">HOP 4</text>
 
               {/* Node 6: EXIT REQUESTER */}
-              <rect x="1042" y="38" width="130" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="2" />
-              <text x="1107" y="56" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">EXIT REQUESTER:</text>
-              <text x="1107" y="74" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{nymIp}</text>
+              <rect x="1054" y="42" width="122" height="48" rx="7" fill="#091e28" stroke="#22d3ee" strokeWidth="1.8" filter="url(#boxGlowCyan)" />
+              <text x="1115" y="60" textAnchor="middle" fill="#22d3ee" fontSize="10" fontWeight="700">EXIT REQUESTER:</text>
+              <text x="1115" y="78" textAnchor="middle" fill="#ffffff" fontSize="12.5" fontWeight="700" fontFamily="monospace">{nymIp}</text>
 
               {/* Node 7: NEAR INTENTS SOLVER */}
-              <rect x="1248" y="38" width="152" height="48" rx="7" fill="#06261e" stroke="#10b981" strokeWidth="2" />
-              <text x="1324" y="56" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">NEAR INTENTS SOLVER</text>
-              <text x="1324" y="73" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">&amp; BNB CHAIN RPC</text>
+              <rect x="1248" y="42" width="150" height="48" rx="7" fill="#06261e" stroke="#10b981" strokeWidth="1.8" filter="url(#boxGlowGreen)" />
+              <text x="1323" y="60" textAnchor="middle" fill="#34d399" fontSize="10" fontWeight="700">NEAR INTENTS SOLVER</text>
+              <text x="1323" y="77" textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800">&amp; BNB CHAIN RPC</text>
 
-              {/* 2-Line Sub-Labels Below Transitions */}
-              <text x="439" y="103" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">SPHINX PACKET</text>
-              <text x="439" y="115" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">MIXING ACTIVE</text>
+              {/* Crisp 2-Line Sub-Labels */}
+              <text x="434" y="109" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">SPHINX PACKET</text>
+              <text x="434" y="121" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">MIXING ACTIVE</text>
 
-              <text x="999" y="103" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">SPHINX PACKET</text>
-              <text x="999" y="115" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">MIXING ACTIVE</text>
+              <text x="1010" y="109" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">SPHINX PACKET</text>
+              <text x="1010" y="121" textAnchor="middle" fill="#94a3b8" fontSize="9.5" fontWeight="700">MIXING ACTIVE</text>
             </svg>
           </div>
         </section>
