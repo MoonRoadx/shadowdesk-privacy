@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+httpx[socks]
+pydantic
+python-dotenv
+eth-account
