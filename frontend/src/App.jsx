@@ -480,7 +480,7 @@ export default function App() {
               <div>[18:12:12] [KILL-SWITCH] STRICT mode enabled: clearnet traffic blocked</div>
               <div>[18:12:14] [AUDIT] routing-report probe: Exit IP 139.99.88.215</div>
               <div>[18:12:15] [AUDIT] DNS resolution delegated to Nym Exit Requester</div>
-              <div>[18:12:16] [AGENT] Intent parsed: Swap 250 USDT -> BNB (4 tranches)</div>
+              <div>[18:12:16] [AGENT] Intent parsed: Swap 250 USDT → BNB (4 tranches)</div>
               <div>[18:12:17] [TWAP] TWAP tranches scheduled with anti-MEV jitter delays</div>
               <div>[18:12:17] [NEAR INTENTS] Quote payload dispatched over 5-hop Nym Mixnet</div>
               <div className="text-[#10b981]">[18:12:17] [SUCCESS] Ed25519 signed quote received: HTTP 201 (38s est.)</div>
